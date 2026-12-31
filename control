@@ -1,0 +1,8 @@
+Package: com.wave12.dynafake
+Name: DynaFake
+Version: 2.0.0
+Architecture: iphoneos-arm
+Description: Dynamic Island style tweak for iOS 12
+Author: Wave12
+Section: Tweaks
+Depends: mobilesubstrate
