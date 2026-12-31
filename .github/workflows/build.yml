@@ -6,7 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip source
-        run: unzip -o DynaFake-src.zip
+        run: |
+          ls -la
+          for z in *.zip *.ZIP; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
+          F=$(find . -name Island12.inc -not -path './__MACOSX/*' | head -n 1)
+          if [ -z "$F" ]; then echo "::error::Chua thay ma nguon ban moi (Island12.inc). Hay upload file DynaFake-src.zip moi."; exit 1; fi
+          echo "SRC=$(dirname "$F")" >> "$GITHUB_ENV"
       - name: Theos + SDK
         run: |
           brew install ldid dpkg make
@@ -17,9 +22,9 @@ jobs:
         run: |
           export THEOS="$HOME/theos"
           export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
-          cd DynaFake-src
+          cd "$SRC"
           make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
           name: DynaFake-deb
-          path: DynaFake-src/packages/*.deb
+          path: ${{ env.SRC }}/packages/*.deb
